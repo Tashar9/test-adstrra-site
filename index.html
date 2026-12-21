@@ -3,202 +3,1948 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>লিংক ওপেনার</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Your Links — Smart Multi-Step Link Gateway</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-main: #070b14;
+            --bg-card: #111827;
+            --bg-card-soft: #1a2336;
+            --bg-input: #0b1120;
+            --border-color: #263248;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Hind Siliguri', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
         }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-color: var(--bg-main);
+            color: var(--text-main);
             min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.14), transparent 35%),
+                radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.10), transparent 35%);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(7, 11, 20, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 21px;
+            letter-spacing: -0.3px;
+        }
+
+        .brand span {
+            background: linear-gradient(90deg, #818cf8, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-badge {
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 50px 0 35px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(6, 182, 212, 0.12);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: #67e8f9;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 4.5vw, 48px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #818cf8, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 24px;
+            max-width: 560px;
+        }
+
+        @media (max-width: 900px) {
+            .hero p {
+                margin: 0 auto 24px;
+            }
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 900px) {
+            .hero-stats {
+                justify-content: center;
+            }
+        }
+
+        .stat-item h4 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .stat-item span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .hero-illustration {
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
         }
-        .box {
-            background: #ffffff;
-            padding: 35px 25px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+        .hero-svg-card {
             width: 100%;
-            max-width: 420px;
-            text-align: center;
+            max-width: 400px;
+            background: linear-gradient(145deg, rgba(26, 35, 54, 0.8), rgba(11, 17, 32, 0.95));
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
         }
-        h2 {
-            color: #333;
+
+        /* Generator Card */
+        .generator-section {
+            padding: 15px 0 70px;
+        }
+
+        .gen-card {
+            background: rgba(17, 24, 39, 0.92);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 600px) {
+            .gen-card {
+                padding: 18px;
+            }
+        }
+
+        /* Top 4 Tabs + Add Image */
+        .mode-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 20px;
-            font-size: 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
         }
-        input[type="text"] {
-            width: 100%;
-            padding: 14px 15px;
-            border: 2px solid #ddd;
+
+        .mode-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            background: var(--bg-input);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 9px 15px;
             border-radius: 10px;
-            font-size: 16px;
-            outline: none;
-            transition: border-color 0.3s;
-            margin-bottom: 15px;
-        }
-        input[type="text"]:focus {
-            border-color: #667eea;
-        }
-        .btn {
-            display: inline-block;
-            width: 100%;
-            padding: 14px 20px;
-            background: #667eea;
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            font-size: 18px;
+            font-size: 13.5px;
             font-weight: 600;
             cursor: pointer;
-            text-decoration: none;
-            transition: background 0.3s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s;
         }
-        .btn:hover {
-            background: #5a6fd6;
+
+        .tab-btn:hover {
+            color: #fff;
+            border-color: #475569;
         }
-        .btn:active {
-            transform: scale(0.98);
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), #4f46e5);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
         }
-        .result-area {
+
+        .tab-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
             display: none;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px dashed #ccc;
         }
-        .result-area p {
+
+        .tab-btn.has-data .tab-dot {
+            display: inline-block;
+        }
+
+        .img-toggle-btn {
+            background: rgba(6, 182, 212, 0.12);
+            color: #67e8f9;
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            padding: 9px 15px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s;
+        }
+
+        .img-toggle-btn:hover,
+        .img-toggle-btn.active {
+            background: rgba(6, 182, 212, 0.25);
+            color: #fff;
+        }
+
+        /* Form Elements */
+        .panel {
+            background: var(--bg-card-soft);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .panel-title {
             font-size: 14px;
-            color: #555;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-sub {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .step-badge {
+            min-width: 34px;
+            height: 44px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #a5b4fc;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+        }
+
+        .form-input::placeholder {
+            color: #64748b;
+        }
+
+        .remove-btn {
+            background: rgba(239, 68, 68, 0.12);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            width: 42px;
+            height: 44px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            flex-shrink: 0;
+            transition: background 0.2s;
+        }
+
+        .remove-btn:hover {
+            background: rgba(239, 68, 68, 0.25);
+        }
+
+        .add-link-btn {
+            background: transparent;
+            color: #818cf8;
+            border: 1px dashed rgba(129, 140, 248, 0.5);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            margin-top: 4px;
+        }
+
+        .add-link-btn:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: #818cf8;
+        }
+
+        .add-link-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Image Upload / Preview */
+        .image-box-grid {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .upload-label {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: #cbd5e1;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: border-color 0.2s;
+        }
+
+        .upload-label:hover {
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .img-preview-wrap {
+            margin-top: 12px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-input);
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .img-preview-wrap img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Settings Grid (Message + Seconds + Language + Last Step) */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 720px) {
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #cbd5e1;
             margin-bottom: 8px;
         }
-        .copy-btn {
-            background: #28a745;
-            margin-top: 5px;
+
+        .sec-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
         }
-        .copy-btn:hover {
-            background: #218838;
+
+        .sec-pill {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 9px 13px;
+            border-radius: 9px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
         }
-        .hidden {
+
+        .sec-pill.active {
+            background: var(--accent);
+            color: #071019;
+            border-color: var(--accent);
+        }
+
+        .custom-sec-input {
+            width: 82px;
+            padding: 9px 10px;
+            text-align: center;
+        }
+
+        .lang-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .lang-pill {
+            flex: 1;
+            text-align: center;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 9px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .lang-pill.active {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .primary-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            color: #fff;
+            border: none;
+            padding: 15px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(99, 102, 241, 0.45);
+        }
+
+        .result-box {
+            margin-top: 20px;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 14px;
+            padding: 18px;
             display: none;
         }
-        .error-text {
-            color: #d9534f;
-            font-size: 15px;
+
+        .result-actions {
+            display: flex;
+            gap: 10px;
             margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-sm-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 11px 14px;
+            border-radius: 9px;
+            border: none;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-green {
+            background: var(--success);
+            color: #042117;
+        }
+
+        .btn-outline {
+            background: var(--bg-input);
+            color: #fff;
+            border: 1px solid var(--border-color);
+        }
+
+        .helper-note {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* Demo Sections (Features, How it works, FAQ, Footer) */
+        .section-block {
+            padding: 55px 0;
+            border-top: 1px solid rgba(38, 50, 72, 0.6);
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .section-head h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .section-head p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(99, 102, 241, 0.14);
+            color: #818cf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .info-card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        .faq-list {
+            max-width: 780px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .faq-q {
+            width: 100%;
+            background: none;
+            border: none;
+            color: #fff;
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-a {
+            padding: 0 20px 16px;
+            font-size: 14px;
+            color: var(--text-muted);
             display: none;
+        }
+
+        .faq-item.open .faq-a {
+            display: block;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 34px 0;
+            background: #050810;
+            color: var(--text-muted);
+            font-size: 13.5px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        /* ================= VISITOR UNLOCK PAGE ================= */
+        .unlock-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .unlock-topbar {
+            max-width: 520px;
+            width: 100%;
+            margin: 0 auto 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lang-switch-mini {
+            display: flex;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 3px;
+        }
+
+        .lang-switch-mini button {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .lang-switch-mini button.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .unlock-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            padding: 26px 24px;
+            max-width: 470px;
+            width: 100%;
+            margin: auto;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .unlock-hero-img {
+            width: 100%;
+            max-height: 230px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            border: 1px solid var(--border-color);
+        }
+
+        .step-progress-wrap {
+            margin-bottom: 18px;
+        }
+
+        .step-progress-text {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #67e8f9;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: var(--bg-input);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #06b6d4);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .unlock-message {
+            font-size: 19px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+
+        .alert-box {
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            display: none;
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+        }
+
+        .alert-info {
+            background: rgba(6, 182, 212, 0.14);
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            color: #67e8f9;
+        }
+
+        .unlock-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 15px 22px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            color: #fff;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
+            transition: transform 0.15s, opacity 0.2s;
+        }
+
+        .unlock-btn:active {
+            transform: scale(0.98);
+        }
+
+        .unlock-btn.final-ready {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+        }
+
+        .unlock-sub-info {
+            margin-top: 14px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .banner-slot {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .banner-slot img {
+            width: 100%;
+            max-height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Floating Social Bar */
+        .floating-social-bar {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 99;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid rgba(99, 102, 241, 0.5);
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+            max-width: 320px;
+        }
+
+        .floating-social-bar a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .sb-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Simple Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            max-width: 480px;
+            width: 100%;
+            padding: 24px;
+        }
+
+        .modal-box h3 {
+            margin-bottom: 10px;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 18px;
         }
     </style>
 </head>
 <body>
 
-    <!-- ১. লিংক তৈরি করার অংশ (প্রথম পেজ) -->
-    <div id="generatorBox" class="box hidden">
-        <h2>নতুন লিংক তৈরি করুন</h2>
-        <input type="text" id="linkInput" placeholder="এখানে আপনার লিংক দিন (যেমন: https://google.com)">
-        <button class="btn" onclick="generateLink()">লিংক তৈরি করুন</button>
-        <p id="errorMsg" class="error-text">দয়া করে একটি সঠিক লিংক দিন!</p>
+    <!-- ========================================================= -->
+    <!--                 PRIMARY WEBSITE (GENERATOR)               -->
+    <!-- ========================================================= -->
+    <div id="primarySite">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="container nav-inner">
+                <a href="#" class="brand">
+                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                        <rect width="36" height="36" rx="10" fill="url(#logoGrad)"/>
+                        <path d="M14.5 21.5L21.5 14.5M12 17L9.8 19.2C7.8 21.2 7.8 24.4 9.8 26.4C11.8 28.4 15 28.4 17 26.4L19.2 24.2M16.8 11.8L19 9.6C21 7.6 24.2 7.6 26.2 9.6C28.2 11.6 28.2 14.8 26.2 16.8L24 19" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#6366F1"/>
+                                <stop offset="1" stop-color="#06B6D4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span>Your Links</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#generator">লিংক তৈরি</a>
+                    <a href="#features">সুবিধাসমূহ</a>
+                    <a href="#how-it-works">কাজের নিয়ম</a>
+                    <a href="#faq">জিজ্ঞাসা</a>
+                </div>
+                <a href="#generator" class="nav-badge">Free Forever</a>
+            </div>
+        </nav>
 
-        <div id="resultArea" class="result-area">
-            <p>আপনার নতুন লিংক তৈরি হয়েছে:</p>
-            <input type="text" id="generatedLink" readonly>
-            <button class="btn copy-btn" onclick="copyLink()">লিংক কপি করুন</button>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="hero-pill">⚡ Smart Multi-Step & Anti-Cheat Link System</div>
+                    <h1>আপনার সব লিংক সুরক্ষিত রাখুন <span>Your Links</span> দিয়ে</h1>
+                    <p>একাধিক ডাইরেক্ট লিংক, কাস্টম ইমেজ, মেসেজ এবং স্মার্ট টাইমার ভেরিফিকেশনের মাধ্যমে তৈরি করুন প্রফেশনাল লিংক গেটওয়ে। কোনো সার্ভার ছাড়াই সম্পূর্ণ নিরাপদ ও দ্রুত।</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h4>5 Steps</h4>
+                            <span>সর্বোচ্চ ডাইরেক্ট লিংক</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4>100%</h4>
+                            <span>অ্যান্টি-চিট টাইমার</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4>BN / EN</h4>
+                            <span>ডুয়াল ল্যাঙ্গুয়েজ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Generated SVG Illustration -->
+                <div class="hero-illustration">
+                    <div class="hero-svg-card">
+                        <svg viewBox="0 0 360 250" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="10" width="340" height="230" rx="18" fill="#0B1120" stroke="#263248" stroke-width="2"/>
+                            <!-- Top window dots -->
+                            <circle cx="34" cy="30" r="5" fill="#EF4444"/>
+                            <circle cx="50" cy="30" r="5" fill="#F59E0B"/>
+                            <circle cx="66" cy="30" r="5" fill="#10B981"/>
+                            <rect x="100" y="23" width="160" height="14" rx="7" fill="#1A2336"/>
+                            <!-- Shield & Link Center Graphic -->
+                            <circle cx="180" cy="118" r="54" fill="url(#glowRadial)" opacity="0.25"/>
+                            <path d="M180 68L222 86V116C222 143.5 204 168.5 180 176C156 168.5 138 143.5 138 116V86L180 68Z" fill="#131D33" stroke="url(#strokeGrad)" stroke-width="3"/>
+                            <path d="M170 120L177 127L193 111" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Progress Steps bottom -->
+                            <rect x="52" y="196" width="60" height="10" rx="5" fill="#6366F1"/>
+                            <rect x="122" y="196" width="60" height="10" rx="5" fill="#06B6D4"/>
+                            <rect x="192" y="196" width="60" height="10" rx="5" fill="#10B981"/>
+                            <rect x="262" y="196" width="46" height="10" rx="5" fill="#263248"/>
+                            <!-- Floating nodes -->
+                            <rect x="28" y="82" width="76" height="28" rx="8" fill="#1A2336" stroke="#334155"/>
+                            <circle cx="44" cy="96" r="5" fill="#06B6D4"/>
+                            <rect x="56" y="93" width="36" height="6" rx="3" fill="#94A3B8"/>
+
+                            <rect x="256" y="128" width="76" height="28" rx="8" fill="#1A2336" stroke="#334155"/>
+                            <circle cx="272" cy="142" r="5" fill="#10B981"/>
+                            <rect x="284" y="139" width="36" height="6" rx="3" fill="#94A3B8"/>
+
+                            <defs>
+                                <radialGradient id="glowRadial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 118) rotate(90) scale(54)">
+                                    <stop stop-color="#6366F1"/>
+                                    <stop offset="1" stop-color="#06B6D4" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="strokeGrad" x1="138" y1="68" x2="222" y2="176" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#6366F1"/>
+                                    <stop offset="1" stop-color="#06B6D4"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Link Generator Section -->
+        <section id="generator" class="generator-section">
+            <div class="container">
+                <div class="gen-card">
+                    <!-- Top 4 Options + Add Image -->
+                    <div class="mode-toolbar">
+                        <div class="mode-tabs">
+                            <button type="button" class="tab-btn active" data-tab="direct" onclick="switchTab('direct')">
+                                <span class="tab-dot"></span> 🔗 Direct Link
+                            </button>
+                            <button type="button" class="tab-btn" data-tab="popup" onclick="switchTab('popup')">
+                                <span class="tab-dot"></span> 🪟 Pop-up
+                            </button>
+                            <button type="button" class="tab-btn" data-tab="social" onclick="switchTab('social')">
+                                <span class="tab-dot"></span> 💬 Social Bar
+                            </button>
+                            <button type="button" class="tab-btn" data-tab="banner" onclick="switchTab('banner')">
+                                <span class="tab-dot"></span> 🖼️ Banner
+                            </button>
+                        </div>
+
+                        <button type="button" id="addImageToggleBtn" class="img-toggle-btn" onclick="toggleImagePanel()">
+                            📸 Add Image
+                        </button>
+                    </div>
+
+                    <!-- Optional Image Panel -->
+                    <div id="imagePanel" class="panel hidden">
+                        <div class="panel-title">
+                            <span>বক্সের উপরের ইমেজ সেট করুন</span>
+                            <span class="panel-sub">ইমেজ লিংক দিন অথবা আপলোড করুন</span>
+                        </div>
+                        <div class="image-box-grid">
+                            <input type="text" id="imageUrlInput" class="form-input" style="flex: 1; min-width: 200px;" placeholder="ইমেজের সরাসরি লিংক (https://.../pic.jpg)" oninput="updateImagePreview()">
+                            <label class="upload-label">
+                                📁 ছবি আপলোড
+                                <input type="file" id="imageFileInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                            </label>
+                        </div>
+                        <div id="imgPreviewWrap" class="img-preview-wrap">
+                            <img id="imgPreviewEl" src="" alt="Preview">
+                            <div style="flex: 1; font-size: 13px; color: var(--text-muted);">ইমেজটি ভিজিটরের বক্সের উপরে দেখাবে।</div>
+                            <button type="button" class="remove-btn" onclick="clearImage()" title="Remove Image">✕</button>
+                        </div>
+                    </div>
+
+                    <!-- Tab 1: Direct Link (Up to 5) -->
+                    <div id="tab-direct" class="panel">
+                        <div class="panel-title">
+                            <span>ডাইরেক্ট লিংকসমূহ (সর্বোচ্চ ৫টি)</span>
+                            <span id="dlCountText" class="panel-sub">১ / ৫ টি লিংক</span>
+                        </div>
+                        <div id="directLinksList"></div>
+                        <button type="button" id="addDirectBtn" class="add-link-btn" onclick="addDirectLinkInput()">
+                            + Add Direct Link (আরো ১টি লিংক যোগ করুন)
+                        </button>
+                    </div>
+
+                    <!-- Tab 2: Pop-up -->
+                    <div id="tab-popup" class="panel hidden">
+                        <div class="panel-title">
+                            <span>Pop-up লিংক সেটআপ (ঐচ্ছিক)</span>
+                            <span class="panel-sub">ভিজিটর বাটনে ক্লিক করলে পপআপ ওপেন হবে</span>
+                        </div>
+                        <input type="text" id="popupUrlInput" class="form-input" placeholder="Pop-up Direct URL দিন (যেমন: https://example.com/pop)" oninput="refreshTabDots()">
+                    </div>
+
+                    <!-- Tab 3: Social Bar -->
+                    <div id="tab-social" class="panel hidden">
+                        <div class="panel-title">
+                            <span>Social Bar সেটআপ (ঐচ্ছিক)</span>
+                            <span class="panel-sub">পেজের নিচে ফ্লোটিং নোটিফিকেশন বার দেখাবে</span>
+                        </div>
+                        <div class="input-row">
+                            <input type="text" id="socialTextInput" class="form-input" placeholder="বার্তা (যেমন: 🔥 আমাদের টেলিগ্রামে জয়েন করুন!)" oninput="refreshTabDots()">
+                        </div>
+                        <input type="text" id="socialUrlInput" class="form-input" placeholder="Social Bar লিংক (https://...)" oninput="refreshTabDots()">
+                    </div>
+
+                    <!-- Tab 4: Banner -->
+                    <div id="tab-banner" class="panel hidden">
+                        <div class="panel-title">
+                            <span>Banner সেটআপ (ঐচ্ছিক)</span>
+                            <span class="panel-sub">আনলক বক্সের নিচে ব্যানার বিজ্ঞাপন দেখাবে</span>
+                        </div>
+                        <div class="input-row">
+                            <input type="text" id="bannerImgInput" class="form-input" placeholder="ব্যানার ইমেজ লিংক (https://.../banner.png)" oninput="refreshTabDots()">
+                        </div>
+                        <input type="text" id="bannerUrlInput" class="form-input" placeholder="ব্যানারে ক্লিক করলে যে লিংকে যাবে (https://...)" oninput="refreshTabDots()">
+                    </div>
+
+                    <!-- Message + Wait Seconds + Language -->
+                    <div class="settings-grid">
+                        <div>
+                            <label class="field-label">ভিজিটরের জন্য মেসেজ (বাটনের উপরে দেখাবে)</label>
+                            <input type="text" id="customMsgInput" class="form-input" placeholder="খালি রাখলে: নিচের বাটনে ক্লিক করে আনলক করুন">
+                            <div class="lang-row">
+                                <button type="button" class="lang-pill active" data-lang="bn" onclick="setCreatorLang('bn')">🇧🇩 বাংলা (Default)</button>
+                                <button type="button" class="lang-pill" data-lang="en" onclick="setCreatorLang('en')">🌐 English</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="field-label">নতুন ট্যাবে কত সেকেন্ড অপেক্ষা করতে হবে?</label>
+                            <div class="sec-pills">
+                                <button type="button" class="sec-pill" data-sec="3" onclick="selectSeconds(3)">3s</button>
+                                <button type="button" class="sec-pill" data-sec="4" onclick="selectSeconds(4)">4s</button>
+                                <button type="button" class="sec-pill active" data-sec="5" onclick="selectSeconds(5)">5s</button>
+                                <button type="button" class="sec-pill" data-sec="6" onclick="selectSeconds(6)">6s</button>
+                                <button type="button" class="sec-pill" id="customSecBtn" onclick="selectCustomSeconds()">Custom</button>
+                                <input type="number" id="customSecInput" class="form-input custom-sec-input hidden" min="1" max="300" value="10" placeholder="সেকেন্ড">
+                            </div>
+                            <p class="helper-note">নির্দিষ্ট সময়ের আগে ফিরে এলে পরের ধাপে যাওয়া যাবে না।</p>
+                        </div>
+                    </div>
+
+                    <!-- Last Step Option -->
+                    <div class="panel" style="margin-bottom: 20px;">
+                        <div class="panel-title">
+                            <span>🏁 Last Step (চূড়ান্ত গন্তব্য লিংক — ঐচ্ছিক)</span>
+                            <span class="panel-sub">সব ধাপ শেষে এই লিংকটি ওপেন হবে</span>
+                        </div>
+                        <input type="text" id="lastStepInput" class="form-input" placeholder="মেইন ফাইল বা ফাইনাল লিংক দিন (খালি রাখলে শেষের Direct Link ওপেন হবে)">
+                    </div>
+
+                    <p id="genErrorMsg" class="alert-box alert-danger" style="margin-bottom: 14px;"></p>
+
+                    <button type="button" class="primary-btn" onclick="generateShortLink()">
+                        🚀 নতুন শর্ট লিংক তৈরি করুন
+                    </button>
+
+                    <!-- Generated Output -->
+                    <div id="resultBox" class="result-box">
+                        <div style="font-size: 14px; font-weight: 700; color: #6ee7b7; margin-bottom: 8px;">
+                            ✅ আপনার স্মার্ট লিংক তৈরি হয়ে গেছে!
+                        </div>
+                        <input type="text" id="generatedUrlOutput" class="form-input" readonly>
+                        <p id="urlLengthWarn" class="helper-note hidden" style="color: #fbbf24;">
+                            ⚠️ আপনি সরাসরি ছবি আপলোড করায় লিংকটি বড় হয়েছে। মেসেঞ্জার/হোয়াটসঅ্যাপে শেয়ার করতে চাইলে ছবির সরাসরি লিংক (URL) ব্যবহার করা ভালো।
+                        </p>
+                        <div class="result-actions">
+                            <button type="button" id="copyResultBtn" class="action-sm-btn btn-green" onclick="copyGeneratedLink()">📋 লিংক কপি করুন</button>
+                            <a id="testResultBtn" href="#" target="_blank" class="action-sm-btn btn-outline">🔗 প্রিভিউ দেখুন</a>
+                            <button type="button" class="action-sm-btn btn-outline" onclick="resetForm()">🔄 নতুন তৈরি</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo Features Section -->
+        <section id="features" class="section-block">
+            <div class="container">
+                <div class="section-head">
+                    <h2>কেন Your Links ব্যবহার করবেন?</h2>
+                    <p>আধুনিক লিংক শেয়ারিং ও ভিজিটর ভেরিফিকেশনের জন্য সেরা সব ফিচার এক জায়গায়</p>
+                </div>
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <div class="card-icon">🔗</div>
+                        <h3>মাল্টি-স্টেপ ডাইরেক্ট লিংক</h3>
+                        <p>একই লিংকের ভেতরে সর্বোচ্চ ৫টি ডাইরেক্ট লিংক ও ১টি ফাইনাল লাস্ট স্টেপ লিংক যুক্ত করতে পারবেন।</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon">🛡️</div>
+                        <h3>অ্যান্টি-চিট টাইমার</h3>
+                        <p>ভিজিটর নতুন ট্যাবে নির্দিষ্ট সময় না থাকলে কিংবা আগে ফিরে এসে বসে থাকলেও ভেরিফাই হবে না।</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon">🎨</div>
+                        <h3>কাস্টম ইমেজ ও মেসেজ</h3>
+                        <p>নিজের পছন্দের থাম্বনেইল ইমেজ, মেসেজ, পপআপ, ব্যানার এবং সোশ্যাল বার যুক্ত করার পূর্ণ সুবিধা।</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon">🌐</div>
+                        <h3>বাংলা ও ইংরেজি সাপোর্ট</h3>
+                        <p>ভিজিটরদের সুবিধার জন্য আনলক পেজে এক ক্লিকেই বাংলা ও ইংরেজি ভাষা পরিবর্তনের সুযোগ।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo How It Works Section -->
+        <section id="how-it-works" class="section-block">
+            <div class="container">
+                <div class="section-head">
+                    <h2>কিভাবে কাজ করে?</h2>
+                    <p>মাত্র ৩টি সহজ ধাপে আপনার স্মার্ট লিংক তৈরি ও ব্যবহার করুন</p>
+                </div>
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <div class="card-icon">১</div>
+                        <h3>লিংক ও সময় সেট করুন</h3>
+                        <p>১ থেকে ৫টি ডাইরেক্ট লিংক, ইমেজ, মেসেজ এবং কত সেকেন্ড অপেক্ষা করতে হবে তা নির্ধারণ করুন।</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon">২</div>
+                        <h3>শর্ট লিংক শেয়ার করুন</h3>
+                        <p>তৈরি হওয়া নতুন লিংকটি কপি করে আপনার ইউজার বা অডিয়েন্সের সাথে শেয়ার করুন।</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon">৩</div>
+                        <h3>স্টেপ পূরণ ও আনলক</h3>
+                        <p>ভিজিটর প্রতিটি লিংক নতুন ট্যাবে ওপেন করে নির্দিষ্ট সেকেন্ড অপেক্ষা করলে ফাইনাল লিংক আনলক হবে।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo FAQ Section -->
+        <section id="faq" class="section-block">
+            <div class="container">
+                <div class="section-head">
+                    <h2>সচরাচর জিজ্ঞাসা (FAQ)</h2>
+                    <p>Your Links সম্পর্কে কিছু সাধারণ প্রশ্নের উত্তর</p>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item open">
+                        <button class="faq-q" onclick="toggleFaq(this)">
+                            <span>১. এটি ব্যবহার করতে কি কোনো টাকা বা হোস্টিং খরচ লাগে?</span>
+                            <span>▾</span>
+                        </button>
+                        <div class="faq-a">না, এটি সম্পূর্ণ ফ্রি। কোনো ডাটাবেজ ছাড়াই গিটহাব পেজেস (GitHub Pages) থেকে আজীবন ফ্রিতে চালাতে পারবেন।</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)">
+                            <span>২. ভিজিটর যদি সময় শেষ হওয়ার আগেই ফিরে আসে তবে কী হবে?</span>
+                            <span>▾</span>
+                        </button>
+                        <div class="faq-a">তাহলে ওই ধাপটি বাতিল হয়ে যাবে এবং ভিজিটরকে নির্ধারিত সেকেন্ড অপেক্ষা করে ফিরে আসার সতর্কবার্তা দেখাবে।</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)">
+                            <span>৩. Last Step ফাঁকা রাখলে কোন লিংক ওপেন হবে?</span>
+                            <span>▾</span>
+                        </button>
+                        <div class="faq-a">Last Step ফাঁকা রাখলে আপনার দেওয়া ডাইরেক্ট লিংকগুলোর একদম শেষের লিংকটি ডিফল্ট ফাইনাল লিংক হিসেবে ওপেন হবে।</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container footer-inner">
+                <div>© 2026 <strong style="color:#fff;">Your Links</strong> — All Rights Reserved.</div>
+                <div class="footer-links">
+                    <a onclick="openInfoModal('Privacy Policy', 'Your Links কোনো ভিজিটরের ব্যক্তিগত তথ্য বা ডেটা আমাদের সার্ভারে সংরক্ষণ করে না। সব লিংক নিরাপদ এনকোডিংয়ের মাধ্যমে ব্রাউজারেই প্রসেস হয়।')">Privacy Policy</a>
+                    <a onclick="openInfoModal('Terms of Service', 'এই প্ল্যাটফর্মটি শুধুমাত্র বৈধ লিংক শেয়ারিং ও গেটওয়ে ম্যানেজমেন্টের জন্য ব্যবহারযোগ্য। স্প্যাম বা ক্ষতিকর লিংক তৈরি করা থেকে বিরত থাকুন।')">Terms</a>
+                    <a onclick="openInfoModal('Contact Us', 'যেকোনো সহায়তা বা কাস্টম ফিচারের জন্য ওয়েবসাইটের অ্যাডমিনের সাথে যোগাযোগ করুন।')">Contact</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================================= -->
+    <!--              VISITOR UNLOCK PAGE (?d=...)                 -->
+    <!-- ========================================================= -->
+    <div id="visitorSite" class="unlock-wrapper hidden">
+        <div class="unlock-topbar">
+            <a href="?" class="brand" style="font-size: 18px;">
+                <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+                    <rect width="36" height="36" rx="10" fill="url(#logoGrad2)"/>
+                    <path d="M14.5 21.5L21.5 14.5M12 17L9.8 19.2C7.8 21.2 7.8 24.4 9.8 26.4C11.8 28.4 15 28.4 17 26.4L19.2 24.2M16.8 11.8L19 9.6C21 7.6 24.2 7.6 26.2 9.6C28.2 11.6 28.2 14.8 26.2 16.8L24 19" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="logoGrad2" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#6366F1"/>
+                            <stop offset="1" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>Your Links</span>
+            </a>
+
+            <div class="lang-switch-mini">
+                <button type="button" id="vLangBn" class="active" onclick="switchVisitorLang('bn')">বাংলা</button>
+                <button type="button" id="vLangEn" onclick="switchVisitorLang('en')">EN</button>
+            </div>
+        </div>
+
+        <div class="unlock-card">
+            <img id="vHeroImg" src="" alt="Link Preview" class="unlock-hero-img hidden" onerror="this.classList.add('hidden')">
+
+            <div id="vProgressWrap" class="step-progress-wrap">
+                <div id="vStepText" class="step-progress-text">Step 1 of 2</div>
+                <div class="progress-track">
+                    <div id="vProgressBar" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div id="vMessage" class="unlock-message">নিচের বাটনে ক্লিক করে আনলক করুন</div>
+
+            <!-- Warning / Status Alerts -->
+            <div id="vAlertBox" class="alert-box"></div>
+
+            <!-- Action Button -->
+            <a id="vActionBtn" href="#" target="_blank" rel="noopener noreferrer" class="unlock-btn" onclick="handleStepClick(event)">
+                এখানে ক্লিক করুন
+            </a>
+
+            <div id="vSubInfo" class="unlock-sub-info"></div>
+
+            <!-- Optional Banner -->
+            <div id="vBannerSlot" class="banner-slot hidden">
+                <a id="vBannerLink" href="#" target="_blank" rel="noopener noreferrer">
+                    <img id="vBannerImg" src="" alt="Banner">
+                </a>
+            </div>
+        </div>
+
+        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:20px;">
+            Secured by <strong style="color:#cbd5e1;">Your Links</strong>
+        </div>
+
+        <!-- Optional Social Bar -->
+        <div id="vSocialBar" class="floating-social-bar hidden">
+            <a id="vSocialLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+            <button type="button" class="sb-close" onclick="document.getElementById('vSocialBar').classList.add('hidden')">✕</button>
         </div>
     </div>
 
-    <!-- ২. ইউজার যে বক্সটি দেখবে (লিংক ওপেন করার পেজ) -->
-    <div id="redirectBox" class="box hidden">
-        <h2>নিচের বাটনে ক্লিক করুন</h2>
-        <a id="targetButton" href="#" target="_blank" rel="noopener noreferrer" class="btn">এখানে ক্লিক করুন</a>
+    <!-- Demo Footer Modal -->
+    <div id="infoModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeInfoModal()">
+        <div class="modal-box">
+            <h3 id="modalTitle">Title</h3>
+            <p id="modalBody">Content</p>
+            <button type="button" class="primary-btn" style="padding:11px;" onclick="closeInfoModal()">ঠিক আছে (Close)</button>
+        </div>
     </div>
 
     <script>
-        // ইউনিকোড ও বাংলা অক্ষর সাপোর্ট করার জন্য Base64 এনকোড/ডিকোড
-        function encodeURL(str) {
+        /* ===================== STATE & HELPERS ===================== */
+        let directLinksCount = 0;
+        const MAX_DIRECT_LINKS = 5;
+        let selectedSeconds = 5;
+        let isCustomSec = false;
+        let creatorLang = 'bn';
+        let uploadedImgData = '';
+
+        // Visitor State
+        let payloadData = null;
+        let waitSteps = [];
+        let finalTargetUrl = '';
+        let currentStepIdx = 0;
+        let visitorLang = 'bn';
+
+        // Anti-cheat Timer State
+        let timerState = 'IDLE'; // 'IDLE' | 'AWAY_PENDING'
+        let hasLeftTab = false;
+        let leftTabTimestamp = 0;
+        let popupTriggered = false;
+
+        function encodePayload(obj) {
+            const str = JSON.stringify(obj);
             const bytes = new TextEncoder().encode(str);
             let bin = '';
             bytes.forEach(b => bin += String.fromCodePoint(b));
             return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         }
 
-        function decodeURL(encoded) {
-            let b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+        function decodePayload(b64url) {
+            let b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
             while (b64.length % 4) b64 += '=';
             const bin = atob(b64);
             const bytes = Uint8Array.from(bin, m => m.codePointAt(0));
-            return new TextDecoder().decode(bytes);
+            const str = new TextDecoder().decode(bytes);
+            return JSON.parse(str);
         }
 
-        // পেজ লোড হলে চেক করবে এটি আসল পেজ নাকি তৈরি করা লিংক
-        window.onload = function () {
-            const params = new URLSearchParams(window.location.search);
-            const goParam = params.get('go');
-
-            if (goParam) {
-                try {
-                    const finalUrl = decodeURL(goParam);
-                    if (finalUrl.startsWith('http://') || finalUrl.startsWith('https://')) {
-                        document.getElementById('targetButton').href = finalUrl;
-                        document.getElementById('redirectBox').classList.remove('hidden');
-                    } else {
-                        showInvalid();
-                    }
-                } catch (e) {
-                    showInvalid();
-                }
-            } else {
-                document.getElementById('generatorBox').classList.remove('hidden');
+        function normalizeUrl(url) {
+            if (!url) return '';
+            url = url.trim();
+            if (!url) return '';
+            if (!/^https?:\/\//i.test(url)) {
+                url = 'https://' + url;
             }
-        };
-
-        function showInvalid() {
-            const box = document.getElementById('redirectBox');
-            box.innerHTML = '<h2>দুঃখিত! লিংকটি সঠিক নয়।</h2>';
-            box.classList.remove('hidden');
+            return url;
         }
 
-        function generateLink() {
-            let input = document.getElementById('linkInput').value.trim();
-            const errorMsg = document.getElementById('errorMsg');
+        function isValidSafeUrl(url) {
+            return /^https?:\/\/.+/i.test(url);
+        }
 
-            if (!input) {
-                errorMsg.style.display = 'block';
+        /* ===================== GENERATOR UI LOGIC ===================== */
+        function initGenerator() {
+            addDirectLinkInput();
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+            ['direct', 'popup', 'social', 'banner'].forEach(t => {
+                document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+            });
+        }
+
+        function toggleImagePanel() {
+            const panel = document.getElementById('imagePanel');
+            const btn = document.getElementById('addImageToggleBtn');
+            panel.classList.toggle('hidden');
+            btn.classList.toggle('active', !panel.classList.contains('hidden'));
+        }
+
+        function addDirectLinkInput(value = '') {
+            if (directLinksCount >= MAX_DIRECT_LINKS) return;
+            directLinksCount++;
+
+            const container = document.getElementById('directLinksList');
+            const row = document.createElement('div');
+            row.className = 'input-row dl-row';
+            row.innerHTML = `
+                <div class="step-badge">${directLinksCount}</div>
+                <input type="text" class="form-input dl-input" placeholder="ডাইরেক্ট লিংক ${directLinksCount} দিন (https://...)" value="${value}" oninput="refreshTabDots()">
+                ${directLinksCount > 1 ? `<button type="button" class="remove-btn" onclick="removeDirectLink(this)" title="Delete">✕</button>` : ''}
+            `;
+            container.appendChild(row);
+            updateDirectLinkCountUI();
+        }
+
+        function removeDirectLink(btn) {
+            btn.closest('.dl-row').remove();
+            const rows = document.querySelectorAll('#directLinksList .dl-row');
+            directLinksCount = rows.length;
+            rows.forEach((r, idx) => {
+                r.querySelector('.step-badge').innerText = idx + 1;
+                r.querySelector('.dl-input').placeholder = `ডাইরেক্ট লিংক ${idx + 1} দিন (https://...)`;
+            });
+            updateDirectLinkCountUI();
+            refreshTabDots();
+        }
+
+        function updateDirectLinkCountUI() {
+            document.getElementById('dlCountText').innerText = `${directLinksCount} / ${MAX_DIRECT_LINKS} টি লিংক`;
+            const addBtn = document.getElementById('addDirectBtn');
+            addBtn.disabled = directLinksCount >= MAX_DIRECT_LINKS;
+            addBtn.innerText = directLinksCount >= MAX_DIRECT_LINKS
+                ? 'সর্বোচ্চ ৫টি ডাইরেক্ট লিংক যুক্ত করা হয়েছে'
+                : '+ Add Direct Link (আরো ১টি লিংক যোগ করুন)';
+        }
+
+        function refreshTabDots() {
+            const hasDirect = Array.from(document.querySelectorAll('.dl-input')).some(i => i.value.trim() !== '');
+            const hasPopup = document.getElementById('popupUrlInput').value.trim() !== '';
+            const hasSocial = document.getElementById('socialUrlInput').value.trim() !== '';
+            const hasBanner = document.getElementById('bannerImgInput').value.trim() !== '' && document.getElementById('bannerUrlInput').value.trim() !== '';
+
+            document.querySelector('[data-tab="direct"]').classList.toggle('has-data', hasDirect);
+            document.querySelector('[data-tab="popup"]').classList.toggle('has-data', hasPopup);
+            document.querySelector('[data-tab="social"]').classList.toggle('has-data', hasSocial);
+            document.querySelector('[data-tab="banner"]').classList.toggle('has-data', hasBanner);
+        }
+
+        function updateImagePreview() {
+            const url = document.getElementById('imageUrlInput').value.trim();
+            if (url) {
+                uploadedImgData = '';
+                document.getElementById('imgPreviewEl').src = url;
+                document.getElementById('imgPreviewWrap').style.display = 'flex';
+            } else if (!uploadedImgData) {
+                document.getElementById('imgPreviewWrap').style.display = 'none';
+            }
+        }
+
+        function handleImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 280;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    uploadedImgData = canvas.toDataURL('image/jpeg', 0.6);
+                    document.getElementById('imageUrlInput').value = '';
+                    document.getElementById('imgPreviewEl').src = uploadedImgData;
+                    document.getElementById('imgPreviewWrap').style.display = 'flex';
+                };
+                img.src = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearImage() {
+            uploadedImgData = '';
+            document.getElementById('imageUrlInput').value = '';
+            document.getElementById('imageFileInput').value = '';
+            document.getElementById('imgPreviewWrap').style.display = 'none';
+        }
+
+        function selectSeconds(sec) {
+            isCustomSec = false;
+            selectedSeconds = sec;
+            document.querySelectorAll('.sec-pill').forEach(p => p.classList.remove('active'));
+            document.querySelector(`.sec-pill[data-sec="${sec}"]`).classList.add('active');
+            document.getElementById('customSecInput').classList.add('hidden');
+        }
+
+        function selectCustomSeconds() {
+            isCustomSec = true;
+            document.querySelectorAll('.sec-pill').forEach(p => p.classList.remove('active'));
+            document.getElementById('customSecBtn').classList.add('active');
+            const customInput = document.getElementById('customSecInput');
+            customInput.classList.remove('hidden');
+            customInput.focus();
+        }
+
+        function setCreatorLang(lang) {
+            creatorLang = lang;
+            document.querySelectorAll('.lang-pill').forEach(p => {
+                p.classList.toggle('active', p.dataset.lang === lang);
+            });
+        }
+
+        function generateShortLink() {
+            const errEl = document.getElementById('genErrorMsg');
+            errEl.style.display = 'none';
+
+            // Collect Direct Links
+            const rawLinks = Array.from(document.querySelectorAll('.dl-input'))
+                .map(i => normalizeUrl(i.value))
+                .filter(Boolean);
+
+            const lastStep = normalizeUrl(document.getElementById('lastStepInput').value);
+
+            if (rawLinks.length === 0 && !lastStep) {
+                errEl.innerText = '⚠️ দয়া করে কমপক্ষে ১টি Direct Link অথবা Last Step লিংক দিন!';
+                errEl.style.display = 'block';
                 return;
             }
 
-            // যদি লিংকের শুরুতে http:// বা https:// না থাকে, নিজেই যোগ করে নেবে
-            if (!input.startsWith('http://') && !input.startsWith('https://')) {
-                input = 'https://' + input;
+            let waitSec = selectedSeconds;
+            if (isCustomSec) {
+                waitSec = parseInt(document.getElementById('customSecInput').value, 10);
+                if (!waitSec || waitSec < 1) {
+                    errEl.innerText = '⚠️ কাস্টম সেকেন্ড কমপক্ষে ১ হতে হবে!';
+                    errEl.style.display = 'block';
+                    return;
+                }
             }
 
-            errorMsg.style.display = 'none';
-            const encoded = encodeURL(input);
-            const baseUrl = window.location.href.split('?')[0].split('#')[0];
-            const newLink = baseUrl + '?go=' + encoded;
+            const imageVal = uploadedImgData || normalizeUrl(document.getElementById('imageUrlInput').value);
+            const customMsg = document.getElementById('customMsgInput').value.trim();
+            const popupUrl = normalizeUrl(document.getElementById('popupUrlInput').value);
+            const socialText = document.getElementById('socialTextInput').value.trim();
+            const socialUrl = normalizeUrl(document.getElementById('socialUrlInput').value);
+            const bannerImg = normalizeUrl(document.getElementById('bannerImgInput').value);
+            const bannerUrl = normalizeUrl(document.getElementById('bannerUrlInput').value);
 
-            document.getElementById('generatedLink').value = newLink;
-            document.getElementById('resultArea').style.display = 'block';
+            const dataObj = {
+                l: rawLinks,
+                ls: lastStep,
+                sec: waitSec,
+                lang: creatorLang
+            };
+
+            if (imageVal) dataObj.img = imageVal;
+            if (customMsg) dataObj.msg = customMsg;
+            if (popupUrl) dataObj.pop = popupUrl;
+            if (socialUrl) dataObj.sb = { t: socialText || 'Visit Now', u: socialUrl };
+            if (bannerImg && bannerUrl) dataObj.ban = { i: bannerImg, u: bannerUrl };
+
+            const encoded = encodePayload(dataObj);
+            const baseUrl = window.location.href.split('?')[0].split('#')[0];
+            const finalUrl = `${baseUrl}?d=${encoded}`;
+
+            document.getElementById('generatedUrlOutput').value = finalUrl;
+            document.getElementById('testResultBtn').href = finalUrl;
+            document.getElementById('resultBox').style.display = 'block';
+            document.getElementById('urlLengthWarn').classList.toggle('hidden', finalUrl.length < 2500);
         }
 
-        function copyLink() {
-            const copyText = document.getElementById('generatedLink');
-            copyText.select();
-            copyText.setSelectionRange(0, 99999);
-            navigator.clipboard.writeText(copyText.value).then(() => {
-                const btn = document.querySelector('.copy-btn');
-                btn.innerText = 'কপি হয়েছে!';
-                setTimeout(() => {
-                    btn.innerText = 'লিংক কপি করুন';
-                }, 2000);
+        function copyGeneratedLink() {
+            const input = document.getElementById('generatedUrlOutput');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(input.value).then(() => {
+                const btn = document.getElementById('copyResultBtn');
+                btn.innerText = '✅ কপি হয়েছে!';
+                setTimeout(() => btn.innerText = '📋 লিংক কপি করুন', 2000);
             });
         }
-    </script>
 
+        function resetForm() {
+            document.getElementById('directLinksList').innerHTML = '';
+            directLinksCount = 0;
+            addDirectLinkInput();
+            clearImage();
+            document.getElementById('customMsgInput').value = '';
+            document.getElementById('lastStepInput').value = '';
+            document.getElementById('popupUrlInput').value = '';
+            document.getElementById('socialTextInput').value = '';
+            document.getElementById('socialUrlInput').value = '';
+            document.getElementById('bannerImgInput').value = '';
+            document.getElementById('bannerUrlInput').value = '';
+            document.getElementById('resultBox').style.display = 'none';
+            refreshTabDots();
+        }
+
+        function toggleFaq(btn) {
+            btn.closest('.faq-item').classList.toggle('open');
+        }
+
+        function openInfoModal(title, body) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalBody').innerText = body;
+            document.getElementById('infoModal').classList.remove('hidden');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.add('hidden');
+        }
+
+        /* ===================== VISITOR UNLOCK & ANTI-CHEAT LOGIC ===================== */
+        const i18n = {
+            bn: {
+                defaultMsg: 'নিচের বাটনে ক্লিক করে আনলক করুন',
+                finalMsg: 'সব ধাপ সম্পন্ন হয়েছে! নিচের বাটনে ক্লিক করে আপনার লিংকটি ওপেন করুন',
+                stepLabel: (cur, tot) => `ধাপ ${cur} / ${tot}`,
+                finalLabel: 'চূড়ান্ত ধাপ — আনলকড!',
+                btnContinue: (sec) => `এখানে ক্লিক করুন (${sec} সেকেন্ড অপেক্ষা)`,
+                btnWaiting: (sec) => `নতুন ট্যাবে ${sec} সেকেন্ড থাকুন...`,
+                btnFinal: 'ফাইনাল লিংক ওপেন করুন ↗',
+                subInfoStep: (sec) => `বাটনে ক্লিক করলে নতুন ট্যাব ওপেন হবে। সেখানে অন্তত ${sec} সেকেন্ড অবস্থান করে ফিরে আসুন।`,
+                subInfoFinal: 'বাটনে ক্লিক করলে আপনার আসল লিংকটি নতুন ট্যাবে ওপেন হবে।',
+                earlyWarn: (sec) => `⚠️ আপনি দয়া করে ${sec} সেকেন্ড অপেক্ষা করে ব্যাক করেন, তাহলে আপনি পরের স্টেপে যেতে পারবেন! (সময়ের আগে ফিরে আসায় পুনরায় চেষ্টা করুন)`,
+                stepVerified: '✅ ধাপ সম্পন্ন হয়েছে! এখন পরের ধাপে যান।',
+                noLeaveWarn: '⚠️ নতুন ট্যাব ওপেন হয়নি! দয়া করে পপ-আপ এলাউ করে পুনরায় বাটনে ক্লিক করুন।'
+            },
+            en: {
+                defaultMsg: 'Click the button below to unlock',
+                finalMsg: 'All steps completed! Click the button below to open your link',
+                stepLabel: (cur, tot) => `Step ${cur} of ${tot}`,
+                finalLabel: 'Final Step — Unlocked!',
+                btnContinue: (sec) => `Click Here (Wait ${sec}s)`,
+                btnWaiting: (sec) => `Stay on new tab for ${sec}s...`,
+                btnFinal: 'Open Final Link ↗',
+                subInfoStep: (sec) => `Clicking opens a new tab. Stay there for at least ${sec} seconds before returning to proceed.`,
+                subInfoFinal: 'Clicking the button will open your destination link in a new tab.',
+                earlyWarn: (sec) => `⚠️ Please wait at least ${sec} seconds on the opened tab before coming back so you can proceed to the next step!`,
+                stepVerified: '✅ Step verified! Please continue to the next step.',
+                noLeaveWarn: '⚠️ New tab did not open! Please allow pop-ups and click the button again.'
+            }
+        };
+
+        function initVisitorPage(encodedData) {
+            document.getElementById('primarySite').classList.add('hidden');
+            document.getElementById('visitorSite').classList.remove('hidden');
+
+            try {
+                payloadData = decodePayload(encodedData);
+            } catch (e) {
+                showVisitorError();
+                return;
+            }
+
+            if (!payloadData || (!Array.isArray(payloadData.l) && !payloadData.ls)) {
+                showVisitorError();
+                return;
+            }
+
+            const links = (payloadData.l || []).filter(isValidSafeUrl);
+            const lastStep = isValidSafeUrl(payloadData.ls) ? payloadData.ls : '';
+
+            // If Last Step provided -> all Direct Links are wait steps, Last Step is final
+            // If Last Step NOT provided -> 0..n-2 are wait steps, last Direct Link is final
+            if (lastStep) {
+                waitSteps = links;
+                finalTargetUrl = lastStep;
+            } else {
+                if (links.length === 0) {
+                    showVisitorError();
+                    return;
+                }
+                finalTargetUrl = links[links.length - 1];
+                waitSteps = links.slice(0, -1);
+            }
+
+            visitorLang = payloadData.lang === 'en' ? 'en' : 'bn';
+            updateLangSwitchUI();
+
+            // Image
+            if (payloadData.img) {
+                const imgEl = document.getElementById('vHeroImg');
+                imgEl.src = payloadData.img;
+                imgEl.classList.remove('hidden');
+            }
+
+            // Optional Banner
+            if (payloadData.ban && isValidSafeUrl(payloadData.ban.i) && isValidSafeUrl(payloadData.ban.u)) {
+                document.getElementById('vBannerImg').src = payloadData.ban.i;
+                document.getElementById('vBannerLink').href = payloadData.ban.u;
+                document.getElementById('vBannerSlot').classList.remove('hidden');
+            }
+
+            // Optional Social Bar
+            if (payloadData.sb && isValidSafeUrl(payloadData.sb.u)) {
+                const sbLink = document.getElementById('vSocialLink');
+                sbLink.innerText = payloadData.sb.t || 'Check This Out ↗';
+                sbLink.href = payloadData.sb.u;
+                document.getElementById('vSocialBar').classList.remove('hidden');
+            }
+
+            renderVisitorStep();
+            setupAntiCheatListeners();
+        }
+
+        function showVisitorError() {
+            document.getElementById('vProgressWrap').classList.add('hidden');
+            document.getElementById('vActionBtn').classList.add('hidden');
+            document.getElementById('vMessage').innerText = 'দুঃখিত! লিংকটি সঠিক নয় বা মেয়াদ শেষ হয়েছে।';
+        }
+
+        function switchVisitorLang(lang) {
+            visitorLang = lang;
+            updateLangSwitchUI();
+            renderVisitorStep();
+        }
+
+        function updateLangSwitchUI() {
+            document.getElementById('vLangBn').classList.toggle('active', visitorLang === 'bn');
+            document.getElementById('vLangEn').classList.toggle('active', visitorLang === 'en');
+        }
+
+        function renderVisitorStep() {
+            const t = i18n[visitorLang];
+            const reqSec = payloadData.sec || 5;
+            const totalWaitSteps = waitSteps.length;
+            const isFinal = currentStepIdx >= totalWaitSteps;
+
+            const btn = document.getElementById('vActionBtn');
+            const msgEl = document.getElementById('vMessage');
+            const stepText = document.getElementById('vStepText');
+            const progressBar = document.getElementById('vProgressBar');
+            const subInfo = document.getElementById('vSubInfo');
+
+            if (isFinal) {
+                stepText.innerText = t.finalLabel;
+                progressBar.style.width = '100%';
+                msgEl.innerText = payloadData.msg ? payloadData.msg : t.finalMsg;
+                btn.href = finalTargetUrl;
+                btn.innerText = t.btnFinal;
+                btn.classList.add('final-ready');
+                subInfo.innerText = t.subInfoFinal;
+            } else {
+                const totalStepsDisplay = totalWaitSteps + 1;
+                stepText.innerText = t.stepLabel(currentStepIdx + 1, totalStepsDisplay);
+                progressBar.style.width = `${Math.round(((currentStepIdx) / totalStepsDisplay) * 100)}%`;
+                msgEl.innerText = payloadData.msg ? payloadData.msg : t.defaultMsg;
+                btn.href = waitSteps[currentStepIdx];
+                btn.innerText = t.btnContinue(reqSec);
+                btn.classList.remove('final-ready');
+                subInfo.innerText = t.subInfoStep(reqSec);
+            }
+        }
+
+        function showAlert(type, text) {
+            const box = document.getElementById('vAlertBox');
+            box.className = `alert-box alert-${type}`;
+            box.innerText = text;
+            box.style.display = 'block';
+        }
+
+        function hideAlert() {
+            document.getElementById('vAlertBox').style.display = 'none';
+        }
+
+        function handleStepClick(e) {
+            // Trigger optional Pop-up once if configured
+            if (payloadData.pop && isValidSafeUrl(payloadData.pop) && !popupTriggered) {
+                popupTriggered = true;
+                window.open(payloadData.pop, '_blank', 'noopener,noreferrer');
+            }
+
+            // If we are on the final step, let default <a target="_blank"> open the final link!
+            if (currentStepIdx >= waitSteps.length) {
+                return;
+            }
+
+            // Otherwise, start anti-cheat tab-away tracking
+            hideAlert();
+            timerState = 'AWAY_PENDING';
+            hasLeftTab = false;
+            leftTabTimestamp = 0;
+
+            const reqSec = payloadData.sec || 5;
+            document.getElementById('vActionBtn').innerText = i18n[visitorLang].btnWaiting(reqSec);
+        }
+
+        function onLeaveTab() {
+            if (timerState === 'AWAY_PENDING' && !hasLeftTab) {
+                hasLeftTab = true;
+                leftTabTimestamp = Date.now();
+            }
+        }
+
+        function onReturnToTab() {
+            if (timerState !== 'AWAY_PENDING' || !hasLeftTab || document.hidden) {
+                return;
+            }
+
+            const elapsedSeconds = (Date.now() - leftTabTimestamp) / 1000;
+            const reqSec = payloadData.sec || 5;
+            const t = i18n[visitorLang];
+
+            // Immediately reset state so sitting on this tab later CANNOT auto-verify!
+            timerState = 'IDLE';
+            hasLeftTab = false;
+            leftTabTimestamp = 0;
+
+            if (elapsedSeconds >= reqSec) {
+                // Successfully stayed away for required seconds!
+                currentStepIdx++;
+                showAlert('success', t.stepVerified);
+                renderVisitorStep();
+            } else {
+                // Returned too early! Force them to click & stay again
+                showAlert('danger', t.earlyWarn(reqSec));
+                renderVisitorStep();
+            }
+        }
+
+        function setupAntiCheatListeners() {
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    onLeaveTab();
+                } else {
+                    onReturnToTab();
+                }
+            });
+
+            window.addEventListener('blur', () => {
+                onLeaveTab();
+            });
+
+            window.addEventListener('focus', () => {
+                onReturnToTab();
+            });
+        }
+
+        /* ===================== BOOTSTRAP ===================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const dataParam = params.get('d');
+            if (dataParam) {
+                initVisitorPage(dataParam);
+            } else {
+                initGenerator();
+            }
+        });
+    </script>
 </body>
 </html>
