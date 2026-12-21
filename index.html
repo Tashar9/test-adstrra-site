@@ -1,1 +1,204 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>লিংক ওপেনার</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .box {
+            background: #ffffff;
+            padding: 35px 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+            margin-bottom: 15px;
+        }
+        input[type="text"]:focus {
+            border-color: #667eea;
+        }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 14px 20px;
+            background: #667eea;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.1s;
+        }
+        .btn:hover {
+            background: #5a6fd6;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .result-area {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+        .result-area p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        .copy-btn {
+            background: #28a745;
+            margin-top: 5px;
+        }
+        .copy-btn:hover {
+            background: #218838;
+        }
+        .hidden {
+            display: none;
+        }
+        .error-text {
+            color: #d9534f;
+            font-size: 15px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
 
+    <!-- ১. লিংক তৈরি করার অংশ (প্রথম পেজ) -->
+    <div id="generatorBox" class="box hidden">
+        <h2>নতুন লিংক তৈরি করুন</h2>
+        <input type="text" id="linkInput" placeholder="এখানে আপনার লিংক দিন (যেমন: https://google.com)">
+        <button class="btn" onclick="generateLink()">লিংক তৈরি করুন</button>
+        <p id="errorMsg" class="error-text">দয়া করে একটি সঠিক লিংক দিন!</p>
+
+        <div id="resultArea" class="result-area">
+            <p>আপনার নতুন লিংক তৈরি হয়েছে:</p>
+            <input type="text" id="generatedLink" readonly>
+            <button class="btn copy-btn" onclick="copyLink()">লিংক কপি করুন</button>
+        </div>
+    </div>
+
+    <!-- ২. ইউজার যে বক্সটি দেখবে (লিংক ওপেন করার পেজ) -->
+    <div id="redirectBox" class="box hidden">
+        <h2>নিচের বাটনে ক্লিক করুন</h2>
+        <a id="targetButton" href="#" target="_blank" rel="noopener noreferrer" class="btn">এখানে ক্লিক করুন</a>
+    </div>
+
+    <script>
+        // ইউনিকোড ও বাংলা অক্ষর সাপোর্ট করার জন্য Base64 এনকোড/ডিকোড
+        function encodeURL(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            bytes.forEach(b => bin += String.fromCodePoint(b));
+            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeURL(encoded) {
+            let b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            const bin = atob(b64);
+            const bytes = Uint8Array.from(bin, m => m.codePointAt(0));
+            return new TextDecoder().decode(bytes);
+        }
+
+        // পেজ লোড হলে চেক করবে এটি আসল পেজ নাকি তৈরি করা লিংক
+        window.onload = function () {
+            const params = new URLSearchParams(window.location.search);
+            const goParam = params.get('go');
+
+            if (goParam) {
+                try {
+                    const finalUrl = decodeURL(goParam);
+                    if (finalUrl.startsWith('http://') || finalUrl.startsWith('https://')) {
+                        document.getElementById('targetButton').href = finalUrl;
+                        document.getElementById('redirectBox').classList.remove('hidden');
+                    } else {
+                        showInvalid();
+                    }
+                } catch (e) {
+                    showInvalid();
+                }
+            } else {
+                document.getElementById('generatorBox').classList.remove('hidden');
+            }
+        };
+
+        function showInvalid() {
+            const box = document.getElementById('redirectBox');
+            box.innerHTML = '<h2>দুঃখিত! লিংকটি সঠিক নয়।</h2>';
+            box.classList.remove('hidden');
+        }
+
+        function generateLink() {
+            let input = document.getElementById('linkInput').value.trim();
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (!input) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // যদি লিংকের শুরুতে http:// বা https:// না থাকে, নিজেই যোগ করে নেবে
+            if (!input.startsWith('http://') && !input.startsWith('https://')) {
+                input = 'https://' + input;
+            }
+
+            errorMsg.style.display = 'none';
+            const encoded = encodeURL(input);
+            const baseUrl = window.location.href.split('?')[0].split('#')[0];
+            const newLink = baseUrl + '?go=' + encoded;
+
+            document.getElementById('generatedLink').value = newLink;
+            document.getElementById('resultArea').style.display = 'block';
+        }
+
+        function copyLink() {
+            const copyText = document.getElementById('generatedLink');
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(copyText.value).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerText = 'কপি হয়েছে!';
+                setTimeout(() => {
+                    btn.innerText = 'লিংক কপি করুন';
+                }, 2000);
+            });
+        }
+    </script>
+
+</body>
+</html>
